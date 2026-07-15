@@ -41,7 +41,9 @@ export async function convert(options: ConversionOptions): Promise<void> {
     for (const file of files) {
       const data = await parseYamlFile(file.filePath);
       const langs = extractLanguages(data);
-      langs.forEach((lang) => allLanguages.add(lang));
+      for (const lang of langs) {
+        allLanguages.add(lang);
+      }
     }
     targetLanguages = Array.from(allLanguages);
     console.log(`   Detected languages: ${targetLanguages.join(", ")}`);
