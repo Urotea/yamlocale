@@ -6,7 +6,10 @@ export default defineConfig({
     "cli/main": "src/cli/main.ts",
   },
   format: ["esm", "cjs"],
-  dts: true,
+  // Declarations are emitted by `tsc` (see the `build` script). tsup's dts
+  // generation relies on rollup-plugin-dts, which uses the TypeScript compiler
+  // API and is not compatible with the TypeScript 7 native compiler.
+  dts: false,
   clean: true,
   splitting: false,
   sourcemap: true,

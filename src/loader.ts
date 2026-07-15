@@ -1,11 +1,7 @@
-import { readFile, readdir, stat } from "node:fs/promises";
-import { basename, dirname, join, relative } from "node:path";
+import { readdir, readFile, stat } from "node:fs/promises";
+import { join } from "node:path";
 import { parse } from "yaml";
-import type {
-  FileNamespace,
-  FlatTranslations,
-  YamlTranslations,
-} from "./types";
+import type { FileNamespace, YamlTranslations } from "./types";
 
 /**
  * Load all YAML files from a directory and its subdirectories
@@ -95,7 +91,9 @@ export function extractLanguages(data: YamlTranslations): Set<string> {
     const values = Object.values(obj);
     if (values.every((v) => typeof v === "string")) {
       // This is a leaf node with language keys
-      Object.keys(obj).forEach((lang) => languages.add(lang));
+      for (const lang of Object.keys(obj)) {
+        languages.add(lang);
+      }
     } else {
       // Continue traversing
       Object.values(obj).forEach(traverse);
